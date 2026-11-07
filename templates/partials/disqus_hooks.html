@@ -1,0 +1,17 @@
+{{/* The disqus module's hooks.
+
+     comments_disqus - a content item's comments in place of the core's
+     (NodePageParts.Comments): the Disqus thread of .moduleNode.disqus
+     (Thread), its script (disqus.js) loading it when the visitor nears it
+     or on a click of the button. The section keeps the core's comments'
+     id and classes: links to #comments lead here and themes style it as
+     comments. */}}
+{{define "comments_disqus"}}{{with index .moduleNode "disqus"}}{{attach "disqus"}}
+<section id="comments" class="comment-wrapper disqus-comments" aria-labelledby="disqus-comments-title">
+    <h2 class="title" id="disqus-comments-title">{{t "Comments"}}</h2>
+    <div id="disqus_thread" data-disqus-shortname="{{.Shortname}}" data-disqus-load="{{.LoadOn}}"{{with .Identifier}} data-disqus-identifier="{{.}}"{{end}}{{with .URL}} data-disqus-url="{{.}}"{{end}} data-disqus-title="{{.Title}}"{{with .Lang}} data-disqus-lang="{{.}}"{{end}}>
+        {{if eq .LoadOn "click"}}<button type="button" class="btn btn-outline-primary" data-disqus-show>{{t "Show the comments (Disqus)"}}</button>{{end}}
+    </div>
+    <noscript><p>{{t "The comments are in Disqus: turn JavaScript on to see them."}}</p></noscript>
+</section>
+{{end}}{{end}}

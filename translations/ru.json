@@ -1,0 +1,31 @@
+{
+  "contexts": {},
+  "strings": {
+    "A shortname is latin letters, digits and dashes.": "Shortname - это латинские буквы, цифры и дефисы.",
+    "Administer Disqus": "Настраивать Disqus",
+    "An item's thread": "Ветка материала",
+    "By its address - for threads a site moved from another engine made without identifiers: they stay while the addresses stay.": "По адресу - для веток, созданных без идентификаторов на другом движке, с которого переехал сайт: они сохраняются, пока сохраняются адреса.",
+    "By the item's address": "По адресу материала",
+    "By the item's id: a new address keeps the thread": "По id материала: при новом адресе ветка сохраняется",
+    "Comments from Disqus in place of the site's own, on the content types chosen in its settings.": "Комментарии Disqus вместо встроенных у типов материалов, выбранных в его настройках.",
+    "Content types": "Типы материалов",
+    "Disqus": "Disqus",
+    "Disqus loads its scripts, with their trackers, from its servers. On a click they load only for a visitor who asks.": "Disqus загружает свои скрипты вместе с трекерами со своих серверов. По кнопке они загружаются только у посетителя, который попросил.",
+    "Error while saving.": "Ошибка при сохранении.",
+    "Load": "Загрузка",
+    "No shortname": "Не задан shortname",
+    "On a click of \"Show the comments\"": "По кнопке \"Показать комментарии\"",
+    "Set the site's shortname on the <a href=\":url\">Disqus</a> page: until then the site's own comments are shown.": "Укажите shortname сайта на странице <a href=\":url\">Disqus</a>: до тех пор показываются встроенные комментарии.",
+    "Settings saved.": "Настройки сохранены.",
+    "Shortname": "Shortname",
+    "Show the comments (Disqus)": "Показать комментарии (Disqus)",
+    "The comments are in Disqus: turn JavaScript on to see them.": "Комментарии в Disqus: включите JavaScript, чтобы их увидеть.",
+    "The content types chosen show a Disqus thread in place of the site's own comments.": "Выбранные типы материалов показывают ветку Disqus вместо встроенных комментариев.",
+    "The settings could not be loaded.": "Настройки не удалось загрузить.",
+    "The site in Disqus": "Сайт в Disqus",
+    "The site's shortname in Disqus (its admin, Settings → General): the <code>example</code> of example.disqus.com. Empty - the site's own comments everywhere.": "Shortname сайта в Disqus (его админка, Settings → General): <code>example</code> из example.disqus.com. Пусто - везде встроенные комментарии.",
+    "The thread": "Ветка",
+    "Their items show the Disqus thread in place of the site's comments. An item whose comments are hidden shows none.": "Их материалы показывают ветку Disqus вместо встроенных комментариев. Материал со скрытыми комментариями не показывает ничего.",
+    "When the visitor nears the comments": "Когда посетитель доходит до комментариев"
+  }
+}

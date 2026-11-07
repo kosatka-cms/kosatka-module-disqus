@@ -1,0 +1,81 @@
+{{/* admin/disqus_settings.html - the module's settings
+     (Controller.Settings): the site's shortname, the content types
+     showing Disqus in place of the site's comments, when the thread
+     loads, what finds an item's thread; Save at the top and the
+     bottom. */}}
+{{template "layout.html" .}}
+
+{{define "page_meta"}}
+<span class="admin-page-meta">{{t "The content types chosen show a Disqus thread in place of the site's own comments."}}</span>
+{{end}}
+
+{{define "page_actions"}}
+<button type="submit" form="disqus-settings" class="btn btn-primary">{{t "Save"}}</button>
+{{end}}
+
+{{define "page_body"}}{{template "content" .}}{{end}}
+
+{{define "content"}}
+{{template "admin_alerts" (dict "Ctx" .
+    "Done" (dict "saved" (t "Settings saved."))
+    "Errors" (dict "shortname" (t "A shortname is latin letters, digits and dashes."))
+    "Fallback" (t "Error while saving."))}}
+
+<form method="post" action="/admin/config/disqus" id="disqus-settings" class="admin-settings">
+    <section class="admin-settings-group" aria-labelledby="dq-site">
+        <h2 class="admin-settings-title" id="dq-site">{{t "The site in Disqus"}}</h2>
+        <div class="admin-settings-card">
+            <div class="admin-setting">
+                <div class="admin-setting-text">
+                    <label class="admin-setting-label" for="dq-shortname">{{t "Shortname"}}</label>
+                    <span class="admin-setting-help">{{t "The site's shortname in Disqus (its admin, Settings → General): the <code>example</code> of example.disqus.com. Empty - the site's own comments everywhere."}}</span>
+                </div>
+                <div class="admin-setting-control">
+                    <input type="text" id="dq-shortname" name="shortname" class="form-control" maxlength="64" value="{{.settings.Shortname}}" autocomplete="off" spellcheck="false" pattern="[a-z0-9][a-z0-9\-]*">
+                </div>
+            </div>
+            <div class="admin-setting">
+                <div class="admin-setting-text">
+                    <span class="admin-setting-label">{{t "Content types"}}</span>
+                    <span class="admin-setting-help">{{t "Their items show the Disqus thread in place of the site's comments. An item whose comments are hidden shows none."}}</span>
+                </div>
+                <div class="admin-setting-control">
+                    {{$on := .settings.NodeTypes}}{{$labels := .typeLabels}}
+                    {{range .types}}<div class="form-check"><input type="checkbox" class="form-check-input" id="dq-type-{{.}}" name="node_types" value="{{.}}"{{if stringContains $on (print .)}} checked{{end}}><label class="form-check-label" for="dq-type-{{.}}">{{index $labels (print .)}}</label></div>{{end}}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-settings-group mt-4" aria-labelledby="dq-thread">
+        <h2 class="admin-settings-title" id="dq-thread">{{t "The thread"}}</h2>
+        <div class="admin-settings-card">
+            <div class="admin-setting">
+                <div class="admin-setting-text">
+                    <span class="admin-setting-label">{{t "Load"}}</span>
+                    <span class="admin-setting-help">{{t "Disqus loads its scripts, with their trackers, from its servers. On a click they load only for a visitor who asks."}}</span>
+                </div>
+                <div class="admin-setting-control">
+                    {{$load := .settings.LoadOn}}
+                    <div class="form-check"><input type="radio" class="form-check-input" id="dq-load-scroll" name="load_on" value="scroll"{{if ne $load "click"}} checked{{end}}><label class="form-check-label" for="dq-load-scroll">{{t "When the visitor nears the comments"}}</label></div>
+                    <div class="form-check"><input type="radio" class="form-check-input" id="dq-load-click" name="load_on" value="click"{{if eq $load "click"}} checked{{end}}><label class="form-check-label" for="dq-load-click">{{t "On a click of \"Show the comments\""}}</label></div>
+                </div>
+            </div>
+            <div class="admin-setting">
+                <div class="admin-setting-text">
+                    <span class="admin-setting-label">{{t "An item's thread"}}</span>
+                    <span class="admin-setting-help">{{t "By its address - for threads a site moved from another engine made without identifiers: they stay while the addresses stay."}}</span>
+                </div>
+                <div class="admin-setting-control">
+                    {{$by := .settings.ThreadBy}}
+                    <div class="form-check"><input type="radio" class="form-check-input" id="dq-by-node" name="thread_by" value="node"{{if ne $by "url"}} checked{{end}}><label class="form-check-label" for="dq-by-node">{{t "By the item's id: a new address keeps the thread"}}</label></div>
+                    <div class="form-check"><input type="radio" class="form-check-input" id="dq-by-url" name="thread_by" value="url"{{if eq $by "url"}} checked{{end}}><label class="form-check-label" for="dq-by-url">{{t "By the item's address"}}</label></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="admin-settings-actions">
+        <button type="submit" class="btn btn-primary">{{t "Save"}}</button>
+    </div>
+</form>
+{{end}}

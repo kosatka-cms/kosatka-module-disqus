@@ -1,0 +1,31 @@
+{
+  "contexts": {},
+  "strings": {
+    "A shortname is latin letters, digits and dashes.": "Un shortname son letras latinas, dígitos y guiones.",
+    "Administer Disqus": "Administrar Disqus",
+    "An item's thread": "El hilo de un elemento",
+    "By its address - for threads a site moved from another engine made without identifiers: they stay while the addresses stay.": "Por su dirección - para los hilos que un sitio trasladado desde otro motor creó sin identificadores: se mantienen mientras se mantengan las direcciones.",
+    "By the item's address": "Por la dirección del elemento",
+    "By the item's id: a new address keeps the thread": "Por el id del elemento: una nueva dirección conserva el hilo",
+    "Comments from Disqus in place of the site's own, on the content types chosen in its settings.": "Comentarios de Disqus en lugar de los del sitio, en los tipos de contenido elegidos en su configuración.",
+    "Content types": "Tipos de contenido",
+    "Disqus": "Disqus",
+    "Disqus loads its scripts, with their trackers, from its servers. On a click they load only for a visitor who asks.": "Disqus carga sus scripts, con sus rastreadores, desde sus servidores. Con un clic se cargan solo para el visitante que lo pide.",
+    "Error while saving.": "Error al guardar.",
+    "Load": "Carga",
+    "No shortname": "Sin shortname",
+    "On a click of \"Show the comments\"": "Al pulsar \"Mostrar los comentarios\"",
+    "Set the site's shortname on the <a href=\":url\">Disqus</a> page: until then the site's own comments are shown.": "Indique el shortname del sitio en la página <a href=\":url\">Disqus</a>: hasta entonces se muestran los comentarios propios del sitio.",
+    "Settings saved.": "Configuración guardada.",
+    "Shortname": "Shortname",
+    "Show the comments (Disqus)": "Mostrar los comentarios (Disqus)",
+    "The comments are in Disqus: turn JavaScript on to see them.": "Los comentarios están en Disqus: active JavaScript para verlos.",
+    "The content types chosen show a Disqus thread in place of the site's own comments.": "Los tipos de contenido elegidos muestran un hilo de Disqus en lugar de los comentarios propios del sitio.",
+    "The settings could not be loaded.": "No se pudo cargar la configuración.",
+    "The site in Disqus": "El sitio en Disqus",
+    "The site's shortname in Disqus (its admin, Settings → General): the <code>example</code> of example.disqus.com. Empty - the site's own comments everywhere.": "El shortname del sitio en Disqus (su administración, Settings → General): el <code>example</code> de example.disqus.com. Vacío - los comentarios propios del sitio en todas partes.",
+    "The thread": "El hilo",
+    "Their items show the Disqus thread in place of the site's comments. An item whose comments are hidden shows none.": "Sus elementos muestran el hilo de Disqus en lugar de los comentarios del sitio. Un elemento con los comentarios ocultos no muestra ninguno.",
+    "When the visitor nears the comments": "Cuando el visitante llega a los comentarios"
+  }
+}
