@@ -2,9 +2,13 @@ module github.com/kosatka-cms/kosatka-module-disqus
 
 go 1.27
 
+// v0.1.0 was built against Kosatka v0.1.1, which has no comments hook
+// (NodePageParts.Comments): it doesn't compile.
+retract v0.1.0
+
 require (
 	entgo.io/ent v0.14.6
-	github.com/kosatka-cms/kosatka v0.1.1
+	github.com/kosatka-cms/kosatka v0.1.2
 )
 
 require (
