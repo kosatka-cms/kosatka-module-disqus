@@ -64,6 +64,15 @@ dbintegration ./...` with `KOSATKA_TEST_MYSQL_DSN` and
 A change of `ent/schema`: `go generate ./ent`, then `go run
 ./cmd/migrations -name <name>` with the same databases.
 
+## Releases
+
+Each `vX.Y.Z` tag on main publishes a
+[GitHub release](../../releases) with notes from the merged pull
+requests (`.github/workflows/release.yml`). A site with the module sees
+a newer release on its status report; a release fixing a security issue
+has a `## Security` section in its notes, and sites mark it as a
+security update.
+
 ## License
 
 MIT
