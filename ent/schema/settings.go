@@ -25,15 +25,15 @@ func (DisqusSettings) Fields() []ent.Field {
 		field.Int("id").SchemaType(schemakit.MySQLType("int unsigned")),
 		// shortname - the site's shortname in Disqus ("" - not set up:
 		// nothing is shown).
-		field.String("shortname").MaxLen(64).Default(""),
+		field.String("shortname").MaxRuneLen(64).Default(""),
 		// node_types - the content types whose items show Disqus in place
 		// of the site's comments.
 		field.JSON("node_types", []string{}).Optional(),
 		// load_on - when the thread loads: "scroll" (near the comments) or
 		// "click" (a button).
-		field.String("load_on").MaxLen(16).Default("scroll"),
+		field.String("load_on").MaxRuneLen(16).Default("scroll"),
 		// thread_by - what finds an item's thread: "node" (its id) or
 		// "url" (its address, as a site without identifiers had it).
-		field.String("thread_by").MaxLen(16).Default("node"),
+		field.String("thread_by").MaxRuneLen(16).Default("node"),
 	}
 }
